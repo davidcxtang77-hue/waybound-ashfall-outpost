@@ -1,0 +1,55 @@
+@font-face { font-family: Almendra; src: url('/fonts/almendra.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: Cinzel; src: url('/fonts/cinzel.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: Pixel; src: url('/fonts/vt323.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Jersey 20'; src: url('/fonts/jersey-20.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+
+:root {
+  --ui-scale: 1;
+  --read: 'Jersey 20', Georgia, serif;
+  --caption: var(--read);
+  --head: Cinzel, Georgia, serif;
+  --gold: #edc280;
+  --gold-hi: #ffe8b0;
+  --gold-lo: #8a6a3c;
+  --ink: #0a0b13;
+  --cream: #f4e6cc;
+  --muted: #c8bfb4;
+  --shadow-blue: #16213a;
+  --warm: #ffb45a;
+  --ember: #ff7a2a;
+  --steel: #b9bec8;
+  --blood: #c0283a;
+  --focus: #8fd3ff;
+  --pad: clamp(12px, 1.4vw, 25px);
+  --shadow: 0 2px 0 #080910, 1px 0 3px #060710, -1px 0 3px #060710;
+  color-scheme: dark;
+}
+:root.smoothFont { --read: Almendra, Georgia, serif; --caption: Almendra, Georgia, serif; }
+
+* { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body { background: #0b0d14; color: var(--cream); overflow: hidden; font: 20px var(--caption); touch-action: none; }
+canvas, .icon { display: block; image-rendering: pixelated; }
+img.icon { width: 32px; height: 32px; }
+[hidden] { display: none !important; }
+
+button {
+  cursor: var(--point-cursor); background: transparent; color: inherit;
+  padding: 0; border: 0; font: inherit; text-shadow: inherit; outline-offset: 3px;
+}
+button:focus-visible { outline: 2px solid #f1d59b; }
+button:disabled { cursor: default; opacity: 0.45; filter: saturate(0.5); }
+input { font: inherit; user-select: text; }
+kbd { font: 15px/1.1 var(--read); }
+
+#world { position: fixed; inset: 0; width: 100%; height: 100%; cursor: var(--walk-cursor); }
+#interface {
+  position: fixed; inset: 0; pointer-events: none; text-shadow: var(--shadow); isolation: isolate;
+  background: linear-gradient(#09070d4c, transparent 16%, transparent 85%, #08070d70);
+}
+#interface > * { zoom: var(--ui-scale); }
+#interface button, #interface input, #interface .backdrop, #interface article { pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
